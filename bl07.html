@@ -1,0 +1,15 @@
+<!doctype html><html lang="zh-CN"><meta charset="UTF-8"><link rel="icon" href="./orbit.svg"><title>白鹭号 · BL–07 | BEYOND EARTH</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#070e19;color:#eaf4ff;font:14px -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;overflow:hidden;user-select:none}
+canvas{display:block;cursor:grab}canvas:active{cursor:grabbing}header,footer{position:fixed;left:0;right:0;display:flex;align-items:center;justify-content:space-between;padding:28px 3.1%;pointer-events:none;gap:16px}
+header{top:0;background:linear-gradient(#020a15bb,transparent)}footer{bottom:0;background:linear-gradient(transparent,#020916eb);align-items:flex-end}
+aside{display:flex;gap:15px;align-items:center}b{font-size:23px;letter-spacing:3px}small{display:block;letter-spacing:2.2px;font:11px Menlo,monospace;color:#b8ccdf;letter-spacing:1.7px;margin-top:7px}nav{display:flex;gap:3px;background:#0c1622dc;border:1px solid #bedfff30;border-radius:9px;padding:4px;pointer-events:auto}
+button,select{font:inherit;color:#c9d8e6;background:transparent;border:none;border-radius:6px;cursor:pointer;padding:9px 13px;white-space:nowrap}button.on,button:hover,select:hover{color:white;background:#314456}button.on{box-shadow:inset 0 -2px #e8824a}select{outline:none}option{background:#0c1622}#hint{position:fixed;bottom:92px;left:3.2%;font-size:12px;color:#aec2d6;letter-spacing:1px;text-shadow:0 1px 4px #000;pointer-events:none}
+.clean .ui{display:none}#loading{position:absolute;top:49%;width:100%;text-align:center} @media(max-width:1330px){button,select{font-size:12px;padding:8px}footer{flex-wrap:wrap}}
+</style><div id="loading">正在载入白鹭号…</div>
+<header class="ui"><aside><svg width="57" height="45" viewBox="0 0 60 46"><path fill="#ebefe9" d="M0 33L33 6L30 15L60 9L52 19L33 21L17 39L24 24Z"/><path fill="#ef7539" d="M16 45L37 24L55 21L36 30Z"/></svg><div><b>白鹭号</b>　近未来星际货运舰<small>BEYOND EARTH　 /　 BL–07</small></div></aside>
+<nav><select id="level" title="细节等级"><option>LOD 0</option><option>LOD 1</option><option>LOD 2</option><option>碰撞体</option></select><button id="place">港口</button><button id="lamp">灯光</button><button id="clear">隐藏界面</button></nav></header>
+<div class="ui" id="hint">拖动旋转　滚轮缩放　右键平移　H 隐藏或恢复界面</div>
+<footer class="ui"><nav id="views"></nav><nav id="moves"></nav><nav id="power"></nav></footer>
+<script src="./three.min.js"></script><script src="./flight/55ae438a40237d29.js"></script>
+<script src="./flight/7a5ac86a2c15c56c.js"></script></html>

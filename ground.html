@@ -1,0 +1,94 @@
+<!doctype html><html lang="zh"><meta charset="UTF-8"><link rel="icon" href="./orbit.svg"><script>try{const t=location.pathname.endsWith("/ground.html"),a=localStorage.getItem("BeyondEarth:orbit:1")||localStorage.getItem("BeyondEarth:world:1"),e=location.hash==="#arrival"&&sessionStorage.getItem("BeyondEarth:ascent")==="A01";e||sessionStorage.removeItem("BeyondEarth:ascent"),t&&a?(window.beLeaving=!0,location.replace("./index.html?v=131")):!t&&!a&&!e?(window.beLeaving=!0,location.replace("./ground.html")):location.hash&&!e&&history.replaceState(null,"",location.href.split("#")[0])}catch{}
+</script><title>超越地球 · Beyond Earth</title><meta name="viewport" content="width=device-width,initial-scale=1"><style>#sector,#sectorLoad{position:fixed;inset:0;width:100%;height:100%;border:0;background:#030810;z-index:10}#sectorLoad{z-index:11;color:#aaf6ec;text-align:center;line-height:100vh;letter-spacing:4px}#panel{max-height:88vh;max-width:94vw;overflow:auto}.navkey,#launchKey{background:#082332cc;border-color:#a6fff8a8;color:#bafff8}.navkey:hover,#launchKey:hover,#dockOrbit{background:#a3f5eb;color:#062329}#atlas{--aqua:#9ef4e8;--muted:#95a7b9;--edge:#263646;--mono:ui-monospace,Menlo,monospace;position:fixed;width:min(1120px,93vw);height:min(746px,90dvh);max-width:none;max-height:none;border:1px solid #405363;padding:0;background:#08111c;color:#f2f7fa;border-radius:16px;box-shadow:0 38px 100px #0009;overflow:hidden;font:14px system-ui,PingFang SC,sans-serif}#atlas[open]{display:grid;grid-template-rows:80px minmax(0,1fr) 54px}#atlas::backdrop{background:#020714b3;backdrop-filter:blur(12px)}.atlas-head,.atlas-foot,#atlas-tabs,.legs{display:flex;align-items:center}.atlas-head,.atlas-foot{padding:0 30px;gap:16px;border-bottom:1px solid var(--edge)}.atlas-head svg{color:var(--aqua);width:44px}.wordmark{font-size:18px;letter-spacing:.22em}.wordmark span{display:block;font:10px var(--mono);letter-spacing:2px;color:var(--muted);margin-top:4px}#atlas button{font:inherit;letter-spacing:.05em;border:0;background:none;color:#becdda;outline-offset:-3px}#atlas button:hover,#atlas button:focus-visible{color:#fff;background:#183241}#atlas button:focus-visible{outline:1px solid var(--aqua)}#atlas-tabs{height:100%;margin-left:auto;gap:10px}#atlas-tabs button{height:100%;border-radius:0;padding:0 17px}#atlas-tabs [aria-pressed=true]{color:var(--aqua);box-shadow:inset 0 -2px var(--aqua)}#atlas #backFlight{border:1px solid #405060;border-radius:50%;padding:0;width:34px;height:34px;margin-left:12px}.atlas-foot{border-top:1px solid var(--edge);border-bottom:none;justify-content:space-between;font:12px var(--mono);color:#c0cfdd}#saveStatus{color:var(--aqua)}#atlasBody{min-height:0;overflow:auto;display:flex}#routeList{display:grid;grid-template-rows:repeat(7,minmax(56px,1fr));padding:15px 0;min-width:26%;overflow:auto;position:relative}#routeList button,.logList button{position:relative;display:flex;gap:19px;align-items:center;text-align:left;padding:5px 23px;border-radius:0}#routeList button[aria-pressed=true]{color:#fff;background:linear-gradient(100deg,#22535b90,#16394878);box-shadow:inset 3px 0 var(--aqua)}#routeList button span,.logList span{font:12px var(--mono);color:var(--aqua);border:1px solid #42616b;border-radius:50%;display:grid;place-items:center;width:32px;height:32px;flex-shrink:0}#routeList button:not(:last-child):after{content:"";width:1px;position:absolute;top:calc(50% + 16px);height:calc(100% - 32px);left:39px;background:#354c55}#routeList button[aria-pressed=true] span{background:var(--aqua);color:#0a1b21;border-color:transparent}#routeList div,.logList div{font-size:16px}#routeList small,.logList small{font:10px var(--mono);display:block;color:var(--muted);margin-top:5px;letter-spacing:1.5px}#atlas em{font:12px system-ui;color:var(--aqua);margin-left:auto}#routeView{position:relative;flex:1;min-height:0;isolation:isolate;background:#050913}#routeView img,#routeView:after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}#routeView:after{content:"";background:linear-gradient(0deg,#030917 0%,#040d1dec 14%,#061020aa 32%,transparent 62%);z-index:-1}.route-detail{position:absolute;bottom:7%;left:6%;right:6%;text-shadow:0 1px 7px #030715}#atlas h2{font:500 clamp(24px,2.8vw,40px) system-ui;letter-spacing:.08em}#atlas p{line-height:1.85;color:#d5e3ef;margin:8px 0 22px;max-width:550px}#atlas .legs{gap:10px;flex-wrap:wrap}#atlas .legs button{border:1px solid #899aaa70;padding:12px 19px;background:#091728b5;border-radius:6px;color:#fff}#atlas .legs button:first-child{color:#062127;background:var(--aqua);border-color:transparent;font-weight:600}#atlas .legs button:hover{background:#fff;color:#0a1c28}#atlas .archive{width:100%;padding:20px 4%;overflow:auto}.archive h2 small,.route-detail small{font:12px var(--mono);letter-spacing:2px;color:var(--aqua)}.modelList,.logList{display:grid;gap:8px;grid-template-columns:1fr 1fr}.modelList>div,.logList button{background:#0f1c2b!important;border-radius:6px;display:flex;min-height:46px}.modelList>div>button:first-child{text-align:left;flex:1}.modelList small{margin-right:12px;color:var(--aqua)}#atlas [data-model]{border-left:1px solid var(--edge);color:var(--aqua);font-size:18px}.logList button{padding:12px 18px}#atlas .logList button:hover{background:#20394c!important}.logList small{font:12px system-ui;letter-spacing:0}@media(max-height:680px){#atlas[open]{grid-template-rows:55px 1fr 40px}.route-detail{bottom:4%}#atlas p{margin:5px 0 12px}.archive h2{margin:0}}@media(max-width:900px){#routeList button{padding:4px 12px;gap:9px}#routeList button:not(:last-child):after{left:28px}#routeList em,.wordmark{display:none}#routeList div{font-size:14px}#hud header{gap:5px}#clock{display:none}#hud header button{padding:8px}}@media(max-width:680px){#atlas{width:96vw;height:95dvh}#atlas[open]{grid-template-rows:54px 1fr 54px}.atlas-head,.atlas-foot{padding:0 10px;gap:4px}.atlas-head svg{width:28px}#atlas-tabs{gap:0}#atlas-tabs button{padding:0 8px;font-size:12px}#atlasBody{flex-direction:column}#routeList{padding:0;display:flex;flex-wrap:wrap;overflow:visible;min-width:0}#routeList button{padding:10px 7px;flex:1;white-space:nowrap}#routeList button span,#routeList small,#routeList button:after{display:none}#routeList div{font-size:12px}.route-detail{bottom:5%;left:5%;right:5%}#atlas .legs button{font-size:12px;padding:9px 11px}.atlas-foot{font-size:10px;flex-wrap:wrap;justify-content:center}.modelList,.logList{grid-template-columns:1fr}#atlas p{font-size:13px}#hud header b{font-size:11px;letter-spacing:1px}#hud header small{font-size:8px}#hud header svg{width:28px}#hud header button{font-size:10px;padding:7px 4px}#keys{font-size:0}#hud footer{gap:4px}#objective{max-width:50%;padding-left:7px}#objective h2{font-size:16px}#keys kbd{display:none}#keys button{font:11px system-ui}}
+</style>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#071721;color:#fff;font:14px "PingFang SC",sans-serif;overflow:hidden;user-select:none}canvas{display:block}#hud{position:absolute;inset:0;pointer-events:none;background:linear-gradient(#00152666,transparent 18%,transparent 71%,#00101cce);text-shadow:0 2px 5px #001725aa}
+header,footer{position:absolute;left:3.5%;right:3.5%;display:flex;align-items:center;gap:18px}header{top:5%}footer{bottom:6%;align-items:end}b{letter-spacing:4px;font-size:16px}small{font:11px monospace;letter-spacing:2px;color:#bdefff}i{flex:1}button,kbd{font:12px monospace;color:white;border:1px solid #ffffff66;border-radius:4px;background:#0c223961;padding:5px 8px}button{cursor:pointer;pointer-events:auto;padding:10px 15px;letter-spacing:1px}button:hover{background:#12748b}h2{font-weight:500;font-size:23px;margin:8px 0}#objective{border-left:3px solid #8bf1ff;padding-left:16px}#hint{position:absolute;bottom:20%;width:100%;text-align:center;letter-spacing:2px}#panel{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:#071d2ef5;border:1px solid #69929f;width:490px;padding:32px;line-height:2;border-radius:10px}#stats{position:absolute;top:14%;right:4%;font:13px monospace;white-space:pre;text-align:right}#keys{line-height:2.4;text-align:right}#cross{position:absolute;top:50%;left:50%;width:4px;height:4px;border-radius:50%;background:white;box-shadow:0 0 4px black}#panel button{margin:4px}
+.inspection{position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,#07162466,transparent 34%),linear-gradient(transparent 75%,#071624aa);text-shadow:0 1px 6px #07132088}
+.inspection h1{font:500 clamp(26px,3vw,44px)/1.18 system-ui;letter-spacing:4px;margin:12px 0}
+.inspection header{align-items:start}.inspection small{color:#fff2cc}
+.inspection footer{align-items:center;gap:10px;flex-wrap:wrap}
+.inspection button{background:#0c1d30ce}
+.inspection button.active,.inspection button:hover{background:#e6fafb;color:#10263a;border-color:white}
+.inspection button:focus-visible{outline:2px solid white}
+@media(max-width:830px){.inspection footer span{display:none}.inspection button{padding:9px}#keys{max-width:50%}}
+#campusView{background:linear-gradient(#0215288c,transparent 24%,transparent 76%,#041528ba)}
+#campusView small{color:#ffcf94}
+#campusView .enter{background:#faab56;color:#142337;border-color:#ffd49b}
+#campusView .enter:hover{background:#ffd29b}
+@media(max-width:630px){
+ .inspection header{gap:4px}.inspection header small{font-size:9px;letter-spacing:1px}
+ .inspection footer{gap:5px;bottom:4%}.inspection button{font-size:11px;padding:7px}
+ #inspector header{flex-wrap:wrap}#inspector header>div{flex-basis:100%}#keys{max-width:60%}#keys button{padding:7px 5px}
+}
+#flightHud{position:absolute;inset:0;pointer-events:none;background:linear-gradient(#020511af,transparent 22%,transparent 77%,#01040cca)}
+#flightHud header,#flightHud footer{left:4%;right:4%}
+#flightHud h2{font-size:clamp(20px,3vw,35px);margin:.3em 0}
+#flightHud footer{align-items:center;flex-wrap:wrap}
+#flightHeight{font:500 clamp(22px,3.5vw,42px)/1.14 monospace;font-variant-numeric:tabular-nums}
+#flightHeight small{font-size:.47em;letter-spacing:0}
+#flightProgress{position:absolute;bottom:2.5%;left:4%;width:92%;height:2px;color:#93dafa;background:#b4ddf630}
+#flightProgress span{display:block;width:100%;height:100%;transform:scaleX(0);transform-origin:left;background:currentColor}
+#liftPanel,#liftStatus{position:absolute;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,#102c42f7,#06121bfa);border:1px solid #9bc9e052;box-shadow:0 24px 90px #0006;border-radius:14px}
+#liftPanel{width:min(382px,94vw);top:50%;transform:translate(-50%,-50%);padding:24px 26px;max-height:96vh;overflow:auto}
+#liftPanel h2{letter-spacing:3px;margin:9px 0 20px}
+#floorList{display:grid;gap:6px}
+#floorList button,.liftFoot{display:flex;align-items:center;justify-content:space-between;gap:14px}
+#floorList button{font:14px system-ui;border-color:#628fa450;border-radius:7px;padding:11px 15px}
+#floorList span{flex:1;text-align:left}
+#floorList button:first-child{background:#f0b568;color:#0c2232}
+#floorList button:first-child small{color:#162735}
+#floorList button:disabled{opacity:.5;cursor:default}
+#floorList button:not(:disabled):hover{background:#92e6ff;color:#0b2433}
+#floorList button:hover small{color:inherit}
+.liftFoot{font-size:12px;margin-top:19px;color:#98b9ce}
+#liftStatus{top:12%;text-align:center;padding:13px 28px}
+#liftNow{font:28px monospace;color:#ffbd72}
+#liftTrip{display:block;margin-top:5px;font-size:13px;white-space:nowrap}
+#hint:not(:empty){width:max-content;max-width:92%;left:50%;transform:translateX(-50%);background:#061c2bdb;padding:11px 19px;border:1px solid #d3efff69;border-radius:6px}
+#hud.watching #cross,#hud.watching #keys{display:none}
+#hud.watching #objective small{color:#ffd08b}
+@media(max-height:650px){#floorList button{padding:6px 12px}#liftPanel{padding:14px 20px}}
+.cinema :is(#hud,#flightHud){visibility:hidden}
+</style>
+<div id="hud"><header><svg width="48" height="44" viewBox="-24 -22 48 44" fill="none" stroke="white" stroke-width="1.8"><circle r="15"/><ellipse rx="25" ry="6" transform="rotate(-34)" stroke="#93efff"/><path fill="white" d="M-6 8L4 -10L3 4Z"/></svg><div><b>BEYOND EARTH</b><br><small>超越地球　/　地球基地</small></div><i></i><small id="clock"></small><button class="navkey" onclick="journey.open()">任务　N</button><button onclick="menu()">菜单　ESC</button></header><div id="stats"></div><div id="cross"></div><div id="hint"></div><footer><div id="objective"><small id="objectiveTag">01　/　人类第一次远航</small><h2 id="goal"></h2><span id="distance"></span></div><i></i><div id="keys"><kbd>W A S D</kbd> 移动　 <kbd>Shift</kbd> 跑步　 <kbd>C</kbd> 视角　 <kbd>M</kbd> 地图　 <kbd>G</kbd> 电梯方向　 <kbd>I</kbd> 隐藏界面<br><button onclick="inspectCampus()">基地大楼　H</button>　<button onclick="inspectShip()">星舰近览　V</button>　<button id="launchKey" onclick="preview()">发射升空　L</button>　<button onclick="play()">进入探索　↗</button></div></footer></div>
+<div id="inspector" class="inspection" hidden>
+<header><div><small>STARSHIP　 /　 1:1</small><h1>星舰</h1>整箭 124 m　·　筒体直径 9 m</div><i></i><button class="navkey" onclick="journey.open()">任务　N</button><button onclick="inspectCampus()">基地大楼　H</button><button onclick="leaveInspection()">返回基地　V</button></header>
+<footer><button onclick="padView(0)">全箭</button><button onclick="padView(1)">上面级</button><button onclick="padView(2)">栅格翼</button><button onclick="padView(3)">助推器</button><button onclick="padView(4)">隔热瓦</button><i></i><span>拖动环视　·　滚轮缩放　·　双击复位</span><button onclick="preview()">发射条件　L</button></footer>
+</div>
+<div id="campusView" class="inspection" hidden>
+<header><div><small>LC–01　 /　 LAUNCH CONTROL</small><h1>航天指挥中心</h1></div><i></i><button class="navkey" onclick="journey.open()">任务　N</button><button onclick="leaveInspection()">返回基地　H</button></header>
+<footer><button data-view="0">大楼全景</button><button data-view="4">西侧立面</button><button data-view="1">空中俯瞰</button><button data-view="2">通信平台</button><button data-view="3">指挥大厅</button><i></i><span>拖动环视　·　滚轮缩放　·　双击复位</span><button class="enter" onclick="visitLift()">面向电梯　G</button><button class="enter" onclick="visitCampus()">面向正门　↗</button></footer>
+</div>
+<div id="flightHud" hidden>
+<header><div><small>BEYOND EARTH　/　星舰飞行</small><h2 id="flightPhase"></h2></div><i></i><small>A01　/　入轨后按 F 申请进港</small></header>
+<footer><div><small>距地表高度</small><div id="flightHeight"><span id="altitudeKm"></span> <small>km</small></div></div><i></i></footer>
+<div id="flightProgress" aria-hidden="true"><span></span></div>
+</div>
+<section id="liftPanel" hidden>
+  <small>LC–01　/　PASSENGER LIFT</small>
+  <h2>选择楼层</h2>
+  <div id="floorList"></div>
+  <div class="liftFoot"><span>按 1 – 7 或点击楼层</span><button onclick="lift.cancel()">离开　Esc</button></div>
+</section>
+<div id="liftStatus" role="status" hidden><b id="liftNow"></b><span id="liftTrip"></span></div>
+<div id="panel" hidden></div>
+<style>
+#beLaunch{position:fixed;inset:0;z-index:2147483646;display:grid!important;place-items:center;visibility:visible;isolation:isolate;background:radial-gradient(ellipse 80% 72% at 55% 116%,#387295 0,#123653 37%,#0a1528 68%,#040c18 100%);color:#eeffff;font:15px/1.8 system-ui,sans-serif;letter-spacing:.06em}
+#beLaunch>section{width:min(82vw,510px);text-align:left}
+#beLaunch .flightLogo{display:flex;align-items:center;gap:16px;letter-spacing:.34em;color:#90f3ee;font:600 13px/1.6 monospace;letter-spacing:.34em}
+#beLaunch strong{display:block;font-size:clamp(28px,4vw,40px);font-weight:500;letter-spacing:.12em;margin:16px 0 8px}
+#beLaunch .desc{color:#acbccf;min-height:64px;font-size:14px}
+#beLaunch .bar{display:block;height:3px;background:#233d4b;margin:14px 0}
+#beLaunch .bar span{display:block;background:#8cfff0;height:100%;width:0;transition:width .3s;box-shadow:0 0 10px #25c5ec}
+#beLaunch output{font:13px/1.5 monospace;color:#b5eded}
+#beLaunch a{color:#ffdeaf}
+</style>
+<div id="beLaunch" role="status"><section>
+<div class="flightLogo"><img src="./orbit.svg" alt="" width="42" height="42">BEYOND EARTH</div>
+<strong>超越地球 · 发射基地</strong><div class="desc">沿主路跑向发射塔东侧的青色圆环。在环内按 E 确认，再按 L 升空。</div>
+<div class="bar"><span></span></div><output>正在连接航程…</output>
+</section></div>
+<script>(()=>{const a=["flight/7e28a173dbdad921.js","flight/faa598d89b59d132.js","flight/e72a945fc22ec443.js","flight/6fa7a240f5f95427.js","flight/77943b153f76fdf6.js","flight/c1826a3dedfb1a42.js","flight/37893bb644e36ae3.js","flight/eb1226febe7d5d4b.js","flight/05fd1b6f9785bb26.js","flight/504577ab87dffcf0.js","flight/f40961501fc1323a.js","flight/f1c91d8d574d153c.js","flight/ce6af4e564dad4a3.js","flight/463234b0abad94a2.js","flight/1f75d55fddb0f48c.js","flight/44db69e1cfef9717.js","flight/b39ac965b8c0c3a7.js","flight/b66f8e4cfe2182a4.js","flight/9a16389202263541.js","flight/8b344b3965124d86.js","flight/e90a4cdbba07c673.js","flight/c47b7d14cf82daa2.js","flight/89c17e9ad35881bc.js","flight/16c9a0e8a21bfcc0.js","flight/0c764a4b97d403c9.js","flight/175af75a7dcb0edf.js","flight/69d8c8baadc2c93c.js","flight/f7cedbfc8b7a590f.js"],t=setInterval(()=>{if(!(typeof elapsed>"u"||elapsed<0||watching||stage!==1)&&(clearInterval(t),!navigator.connection?.saveData))for(const e of a){const f=document.createElement("link");f.rel="prefetch",f.as="script",f.href=e,document.head.appendChild(f)}},750)})();
+;(function(t,d){if(window.beLeaving)return;const i=document.getElementById("beLaunch"),c=i.querySelector("output"),m=i.querySelector(".bar span");let r=0,n=!1;const s=t.reduce((e,l)=>e+l[1],0),o=()=>{n||!i.isConnected||(n=!0,document.body.inert=!1,document.body.classList.remove("restoring"),c.innerHTML='资源载入失败，请检查网络与 WebGL 2 支持。 <a href="">重新载入</a>　<a href="./trial.html">轻量试玩</a>',c.querySelector("a").onclick=e=>{e.preventDefault(),location.reload()})},f=()=>{if(!n){if(d&&(typeof restoring>"u"||restoring))return requestAnimationFrame(f);if(!d&&typeof player>"u")return o();if(removeEventListener("error",o),location.hash==="#arrival"){try{sessionStorage.removeItem("BeyondEarth:ascent")}catch{}history.replaceState(null,"",location.pathname+location.search)}i.remove()}};addEventListener("error",o);const u=()=>{m.style.width=Math.floor(r*100/s)+"%",c.textContent=r<s?"正在装载  "+(r/1048576).toFixed(1)+" / "+(s/1048576).toFixed(1)+" MiB":"正在初始化飞行系统…"};u();const h=([e,l])=>{const a=document.createElement("script");a.src=e,a.async=!1,a.onload=()=>{n||(r+=l,u(),n?o():r===s?requestAnimationFrame(f):t.length&&h(t.shift()))},a.onerror=o,document.body.appendChild(a)};for(let e=0;e<4&&t.length;e++)h(t.shift())})([["three.min.js",669884],["flight/f705d95d6f3b5cd2.js",153437]],!1);
+</script></body></html>
