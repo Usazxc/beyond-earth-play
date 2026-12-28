@@ -3,16 +3,31 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>远航者 · 自由航行</title><link rel="icon" href="./orbit.svg">
+  <title>天穹之门 · 超越地球</title><link rel="icon" href="./orbit.svg">
   <style>*{box-sizing:border-box}:root{color-scheme:dark}body{margin:0;overflow:hidden;background:#060910;color:#f0e9de;font:14px system-ui,sans-serif}canvas{position:fixed;width:100%;height:100%;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}.frame{position:fixed;inset:0;pointer-events:none;background:linear-gradient(180deg,#070a11f5,transparent 20%,transparent 65%,#070a11fc);border:solid #232a32;border-width:3px 11px}.frame:before,.frame:after{content:"";position:absolute;inset:0;background:#202834;clip-path:polygon(0 0,12% 0,0 17%,0 15%,9% 0)}.frame:after{transform:scaleX(-1)}body.exterior .frame{border-color:transparent}body.exterior .frame:before,body.exterior .frame:after{display:none}header,footer{position:fixed;left:4.2%;right:4.2%;display:flex;pointer-events:none;gap:18px}header{align-items:start;justify-content:space-between;top:4.6%}footer{align-items:end;bottom:5%}nav,button,a{pointer-events:auto}nav,.controls div{display:flex;flex-wrap:wrap;gap:6px}button,a{background:#17202bcc;border:1px solid #75889d66;color:#ede9dd;padding:9px 12px;border-radius:3px;font:inherit;text-decoration:none;cursor:pointer}button:hover,a:hover,button[aria-pressed=true]{color:#ffe3b9;border-color:#efb375}button:disabled{opacity:.48;cursor:default}h1{margin:7px 0;font-size:clamp(21px,3vw,31px);font-weight:500;letter-spacing:.12em}.eyebrow{color:#ffbd83;font-size:11px;letter-spacing:.14em}.console{min-width:160px;display:grid;gap:6px;padding:10px 15px;border-left:1px solid #bd7f50;background:linear-gradient(90deg,#15212ddd,transparent)}strong{font-size:clamp(13px,2.4vw,19px);font-weight:530;font-variant-numeric:tabular-nums}.console>span:last-child,.controls p{color:#aebdce;font-size:11px}.controls{margin-left:auto;text-align:right}.controls div{justify-content:flex-end}.controls p{margin:9px 0 0}#reticle,#beacon{pointer-events:none;position:fixed;color:#b7cad8;transform:translate(-50%,-50%)}#reticle{left:50%;top:50%;width:32px;height:32px}#reticle:before,#reticle:after{content:"";position:absolute;inset:15px 0;border-left:6px solid;border-right:6px solid}#reticle:after{transform:rotate(90deg)}#beacon{width:27px;height:27px;border:1px solid #ffb878;border-radius:50%;box-shadow:0 0 8px #ff8f5766}#message{position:fixed;top:70%;margin:0;width:100%;color:#ffd095;pointer-events:none;text-align:center;text-shadow:0 1px 8px #000,0 0 16px #000}@media(max-width:740px){footer{flex-wrap:wrap;gap:11px}.console{flex:1;min-width:125px;padding:7px 9px}.controls{width:100%}button,a{padding:7px 8px;font-size:11px}}#planetList{position:fixed;z-index:1;right:4.2%;top:max(82px,11%);width:min(290px,86vw);max-height:62vh;overflow-y:auto;padding:7px;border:1px solid #647e92;border-radius:5px;background:#111b28f2;box-shadow:0 12px 28px #0009}.planet-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:7px;width:100%;margin:0 0 5px;text-align:left}.planet-row strong{font-size:13px}.planet-row span{color:#acbfce;font-size:11px}#planetList p{font:11px/1.6 ui-monospace,monospace;color:#acd4eb;margin:4px 7px 10px}
 </style>
-</head>
+<style>[hidden]{display:none!important}#gateHud{position:fixed;inset:0;pointer-events:none;background:linear-gradient(#030a159c,transparent 19%,transparent 66%,#030b18d9 98%);font:500 14px system-ui;color:#f7faff;letter-spacing:.1em;text-shadow:0 1px 6px #040914}.stationLogo,.route,.location,#gateKeys,#gateActions,#touchMove{position:absolute}.stationLogo{display:flex;align-items:center;gap:13px;top:5%;left:4%;font:700 16px/1.6 system-ui;letter-spacing:.24em}.stationLogo svg,.stationLogo small,#gateDeck{color:#ffd799}.stationLogo small,#gateDeck{display:block;font:600 12px/1.75 ui-monospace,monospace;letter-spacing:.16em}.route{right:4%;top:6%;display:flex;align-items:center;gap:15px;color:#c6d3dc;font-size:13px}.route span{padding:8px 1px;border-bottom:2px solid transparent}.route .current{border-color:#92fff3;color:#92fff3}.route i{display:block;width:25px;height:1px;background:#a3c3d385}.sight{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:8px;height:8px;box-shadow:0 1px 5px #001c2b;border:1.5px solid white;border-radius:50%}.location{bottom:14%;left:4%;right:4%}#gateName{font-size:clamp(24px,3.2vw,46px);font-weight:600;letter-spacing:.13em;margin:5px 0 11px}#gateHint{color:#dceefb;font-size:clamp(13px,1.3vw,18px);line-height:1.65}#gateKeys{left:4%;right:4%;bottom:4%;padding-top:1.3em;border-top:1px solid #c2e6ff46;font-size:13px;font-weight:500;color:#e5f4ff}#gateActions{right:4%;bottom:14%;display:flex;gap:12px;pointer-events:auto}#gateActions button{border-radius:5px;padding:14px 22px;font-weight:650;letter-spacing:.1em}#gateAction{background:#ffe6bf;color:#151f32;border-color:transparent}#gateAction:hover{background:#fff}#touchMove{bottom:6%;right:4%;display:grid;gap:5px;grid-template-columns:repeat(3,46px)}#touchMove button{font-size:20px;height:46px;touch-action:none;user-select:none;-webkit-user-select:none}#touchMove button:first-child{grid-column:2}#touchMove button:nth-child(2){grid-column:1}#gateHud.touch #gateKeys{display:none}#gateHud.touch .location{bottom:6%;right:45%}#gateHud.touch #gateActions{bottom:calc(6% + 105px)}body:not(.exterior) .frame{border:0;background:linear-gradient(#030a15b5,transparent 24%,transparent 63%,#050d19ef)}body:not(.exterior) .frame:before,body:not(.exterior) .frame:after{display:none}@media(max-width:800px),(max-height:560px){.route{gap:5px;font-size:11px}.route i{width:9px}.stationLogo{font-size:12px;gap:7px}.stationLogo svg{width:32px}.stationLogo small,#gateDeck{font-size:10px}#gateKeys{font-size:11px;padding-top:6px;letter-spacing:normal}#gateName{margin:2px 0 4px;font-size:23px}#gateActions button{padding:10px}.location{bottom:17%}}@media(max-width:560px){.route{top:12%;left:4%;right:auto}.location{bottom:23%}#gateKeys{line-height:2}#gateHud.touch .location{bottom:32%;right:4%}#gateHud.touch #gateActions{bottom:6%;left:4%;right:auto;flex-direction:column}}
+</style></head>
 <body>
-  <canvas id="window" aria-label="飞船舷窗"></canvas>
+  <canvas id="window" aria-label="天穹之门与远航者"></canvas><div id="gateHud" aria-label="天穹之门步行导航">
+  <div class="stationLogo"><svg viewBox="0 0 52 52" width="46" fill="none" stroke="currentColor" stroke-width="1.35">
+  <circle cx="26" cy="26" r="18"/><ellipse cx="26" cy="26" rx="24" ry="6"/><path d="M26 1v50M18 4l5 16v12l-5 16M34 4l-5 16v12l5 16M2 26h48"/></svg>
+  <div>CELESTIAL GATE<small>天穹之门　 /　 地球轨道</small></div></div>
+  <div class="route"><span>大厅</span><i></i><span>港口</span><i></i><span>登舰</span><i></i><span>驾驶</span></div>
+  <div class="sight"></div>
+  <div class="location">
+    <div id="gateDeck"></div><div id="gateName"></div>
+    <div id="gateHint" role="status"></div>
+  </div>
+  <div id="gateKeys"></div>
+  <div id="gateActions"><button id="stand" hidden>起身　E</button><button id="gateAction" hidden></button></div>
+  <div id="touchMove" hidden><button data-k="KeyW">↑</button><button data-k="KeyA">←</button><button data-k="KeyS">↓</button><button data-k="KeyD">→</button></div>
+</div>
+<div id="solarHud" hidden>
   <div class="frame" aria-hidden="true"></div>
   <header>
     <div><span class="eyebrow">VE–01　远航者</span><h1>自由航行</h1></div>
-    <nav aria-label="航行界面"><button id="solarButton" aria-expanded="false" aria-controls="planetList">太阳系航线</button><button id="systemButton" hidden aria-controls="planetList" aria-expanded="false"></button><button id="camera">舰外视角</button><a href="hangar.html">返回机库</a></nav>
+    <nav aria-label="航行界面"><button id="solarButton" aria-expanded="false" aria-controls="planetList">太阳系航线</button><button id="systemButton" hidden aria-controls="planetList" aria-expanded="false"></button><button id="camera">舰外视角</button><button id="dockGate" hidden>申请靠港　R</button></nav>
   </header>
   <section id="planetList" aria-label="恒星系统的行星，选择后飞往目标" hidden></section>
   <div id="reticle" aria-hidden="true"></div>
@@ -33,14 +48,14 @@
       <div><button id="assist">锁定舷窗光源</button><button id="cruise">持续前进</button><button id="brake">停车</button></div>
       <p>拖动转向 · W 前进 · S 后退 · Space 停车 · Shift 超巡航</p>
     </section>
-  </footer>
-  <noscript><style>#boot{display:none!important}</style>请开启 JavaScript 和 WebGL 2 以进入游戏。</noscript><div id="boot" role="status" style="position:fixed;inset:0;display:grid;place-content:center;background:#071422;color:#b9e3ed;z-index:2000;font:15px system-ui;letter-spacing:2px;text-align:center">BEYOND EARTH　 /　 正在载入太阳系航线…</div><script>addEventListener("error",function(){let b=document.getElementById("boot");if(b)b.innerHTML="载入未完成，请检查网络和 WebGL 2 支持。<br><button onclick=\"location.reload()\">重新载入</button>"},{once:true})</script><script src="./three.min.js"></script>
-  
+  </footer></div>
+  <noscript><style>#boot{display:none!important}</style>请开启 JavaScript 和 WebGL 2 以进入游戏。</noscript><div id="boot" role="status" style="position:fixed;inset:0;display:grid;place-content:center;background:#071422;color:#b9e3ed;z-index:2000;font:15px system-ui;letter-spacing:2px;text-align:center">BEYOND EARTH　 /　 正在载入天穹之门…</div><script>addEventListener("error",function(){let b=document.getElementById("boot");if(b)b.innerHTML="载入未完成，请检查网络和 WebGL 2 支持。<br><button onclick=\"location.reload()\">重新载入</button>"},{once:true})</script><script src="./three.min.js"></script>
 
-  
-  
-  
-  
+
+
+
+
+
 
 
 <script src="./orbits.js"></script>
@@ -53,5 +68,5 @@
 
 
 
-  
-<script src="./voyage.min.js"></script></body></html>
+
+<script src="./gate130.min.js"></script></body></html>
